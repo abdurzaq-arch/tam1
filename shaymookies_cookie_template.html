@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شيموكيز | SHAYMOOKIES</title>
+<meta name="description" content="كوكيز منزلية تُخبز بحب — قالب متجر شيموكيز التجريبي">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=DM+Sans:wght@500;600;700;800&display=swap');
+
+:root{
+  --cream:#F7F0E6;
+  --paper:#FFFDF9;
+  --brown:#3B241B;
+  --brown-2:#654236;
+  --caramel:#B8794C;
+  --soft:#E8D4BE;
+  --accent:#D9955C;
+  --white:#fff;
+  --shadow:0 18px 55px rgba(59,36,27,.10);
+  --radius:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Cairo",sans-serif;
+  background:var(--paper);
+  color:var(--brown);
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;border:0;cursor:pointer}
+.container{width:min(1180px,calc(100% - 40px));margin:auto}
+
+/* top bar */
+.topbar{
+  background:var(--brown);color:#fff;text-align:center;
+  padding:8px 16px;font-size:12px;letter-spacing:.2px
+}
+
+/* navbar */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,253,249,.84);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(59,36,27,.06);
+}
+.nav-inner{height:78px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
+.logo-mark{
+  width:39px;height:39px;border-radius:50%;
+  display:grid;place-items:center;background:var(--brown);color:var(--cream);
+  font-family:"DM Sans";font-size:15px;transform:rotate(-8deg)
+}
+.nav-links{display:flex;gap:30px;font-size:14px;font-weight:600;color:var(--brown-2)}
+.nav-links a{position:relative}
+.nav-links a:after{
+  content:"";position:absolute;bottom:-8px;right:0;width:0;height:2px;
+  background:var(--caramel);transition:.3s
+}
+.nav-links a:hover:after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{
+  width:43px;height:43px;border-radius:50%;background:#F4ECE1;
+  color:var(--brown);display:grid;place-items:center;transition:.25s
+}
+.icon-btn:hover{transform:translateY(-2px);background:var(--soft)}
+.cart-count{
+  position:absolute;margin:-29px -31px 0 0;background:var(--caramel);color:#fff;
+  width:18px;height:18px;border-radius:50%;font-size:10px;display:grid;place-items:center
+}
+.cart-wrap{position:relative}
+
+/* hero */
+.hero{padding:42px 0 72px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:55px;align-items:center;min-height:580px}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;background:#F3E7D8;
+  border-radius:100px;padding:8px 14px;font-size:12px;font-weight:700;margin-bottom:20px
+}
+.kicker span{width:7px;height:7px;border-radius:50%;background:var(--caramel)}
+.hero h1{
+  font-size:clamp(46px,6vw,82px);line-height:1.05;letter-spacing:-3px;
+  max-width:620px;margin-bottom:22px
+}
+.hero h1 em{font-style:normal;color:var(--caramel)}
+.hero p{color:#765D50;max-width:510px;line-height:2;font-size:16px;margin-bottom:30px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  padding:14px 24px;border-radius:100px;font-weight:700;font-size:14px;
+  transition:.3s;display:inline-flex;align-items:center;gap:9px
+}
+.btn-primary{background:var(--brown);color:#fff;box-shadow:0 12px 30px rgba(59,36,27,.18)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 35px rgba(59,36,27,.24)}
+.btn-light{background:#F4ECE1;color:var(--brown)}
+.btn-light:hover{transform:translateY(-3px);background:var(--soft)}
+
+.hero-visual{position:relative;min-height:500px}
+.blob{
+  position:absolute;inset:20px 5px 10px 5px;
+  border-radius:47% 53% 46% 54% / 44% 42% 58% 56%;
+  background:#EBD7C0;transform:rotate(-7deg)
+}
+.hero-photo{
+  position:absolute;inset:28px 45px 18px 25px;
+  border-radius:42% 58% 50% 50% / 48% 44% 56% 52%;
+  overflow:hidden;box-shadow:var(--shadow);transform:rotate(3deg);
+}
+.hero-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.hero:hover .hero-photo img{transform:scale(1.05)}
+.sticker{
+  position:absolute;right:0;top:35px;width:104px;height:104px;border-radius:50%;
+  background:var(--brown);color:#fff;display:grid;place-items:center;text-align:center;
+  font-size:12px;font-weight:700;line-height:1.5;transform:rotate(12deg);
+  box-shadow:0 15px 35px rgba(59,36,27,.2)
+}
+.floating-note{
+  position:absolute;left:0;bottom:48px;background:#fff;border:1px solid #F0E5D8;
+  border-radius:20px;padding:14px 18px;box-shadow:var(--shadow);font-size:12px;
+  animation:float 4s ease-in-out infinite
+}
+.floating-note b{display:block;font-size:15px;margin-bottom:2px}
+@keyframes float{50%{transform:translateY(-9px)}}
+
+/* marquee */
+.marquee{background:var(--brown);color:#fff;overflow:hidden;padding:13px 0}
+.marquee-track{display:flex;width:max-content;animation:marquee 22s linear infinite}
+.marquee-item{display:flex;align-items:center;gap:25px;padding:0 25px;font-size:13px;font-weight:600}
+.marquee-item i{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+@keyframes marquee{to{transform:translateX(50%)}}
+
+/* section */
+.section{padding:90px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:35px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--caramel);font-family:"DM Sans";font-weight:800;margin-bottom:9px}
+.section h2{font-size:38px;line-height:1.2;letter-spacing:-1px}
+.section-head p{max-width:420px;color:#806A5E;font-size:13px;line-height:1.9}
+
+/* categories */
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cat{
+  min-height:170px;padding:24px;border-radius:24px;position:relative;overflow:hidden;
+  background:#F3E8DA;transition:.4s
+}
+.cat:nth-child(2){background:#E9D9C7}.cat:nth-child(3){background:#EFE2D3}.cat:nth-child(4){background:#E6D1BD}
+.cat:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.cat h3{font-size:18px;position:relative;z-index:2}
+.cat p{font-size:11px;color:#806A5E;margin-top:4px;position:relative;z-index:2}
+.cat img{
+  position:absolute;width:115px;height:115px;object-fit:cover;border-radius:50%;
+  left:-8px;bottom:-15px;box-shadow:0 12px 25px rgba(59,36,27,.15);
+  transition:.5s
+}
+.cat:hover img{transform:rotate(8deg) scale(1.08)}
+
+/* products */
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.product{
+  background:#fff;border:1px solid #F0E7DD;border-radius:26px;overflow:hidden;
+  transition:.35s;position:relative
+}
+.product:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.product-image{height:285px;position:relative;overflow:hidden;background:#EEE1D2}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.product:hover .product-image img{transform:scale(1.07)}
+.badge{
+  position:absolute;top:14px;right:14px;background:#fff;color:var(--brown);
+  padding:7px 11px;border-radius:100px;font-size:10px;font-weight:800;box-shadow:0 7px 18px #0001
+}
+.product-info{padding:20px}
+.product-top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.product h3{font-size:17px}
+.product-desc{font-size:11px;color:#8A7467;margin-top:5px;line-height:1.7}
+.price{font-family:"DM Sans";font-weight:800;font-size:17px;white-space:nowrap}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:17px}
+.rating{font-size:11px;color:#9A7B63}
+.add{
+  width:39px;height:39px;border-radius:50%;background:var(--brown);color:#fff;
+  font-size:21px;transition:.25s
+}
+.add:hover{background:var(--caramel);transform:rotate(90deg)}
+
+/* story */
+.story{background:var(--cream)}
+.story-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:65px;align-items:center}
+.story-image{height:490px;border-radius:35px;overflow:hidden;box-shadow:var(--shadow)}
+.story-image img{width:100%;height:100%;object-fit:cover}
+.story-copy p{color:#806A5E;line-height:2.1;font-size:14px;margin:20px 0}
+.story-points{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
+.point{background:#fff;border-radius:18px;padding:16px}
+.point b{display:block;font-size:13px;margin-bottom:3px}
+.point span{font-size:10px;color:#8A7467}
+
+/* CTA */
+.cta{
+  background:var(--brown);color:#fff;border-radius:36px;padding:65px;
+  position:relative;overflow:hidden
+}
+.cta:before,.cta:after{
+  content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%
+}
+.cta:before{width:300px;height:300px;left:-100px;top:-160px}
+.cta:after{width:450px;height:450px;right:-180px;bottom:-300px}
+.cta-inner{position:relative;z-index:2;text-align:center}
+.cta h2{font-size:42px;margin-bottom:12px}
+.cta p{color:#D9C8BA;font-size:13px;margin-bottom:25px}
+.cta .btn{background:#F3E7D8;color:var(--brown)}
+
+/* footer */
+footer{padding:35px 0 45px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;color:#8A7467;font-size:11px}
+.social{display:flex;gap:9px}
+.social a{width:35px;height:35px;border-radius:50%;background:#F4ECE1;display:grid;place-items:center;color:var(--brown);font-family:"DM Sans";font-size:11px}
+
+/* cart */
+.cart-overlay{position:fixed;inset:0;background:#1c100c99;opacity:0;visibility:hidden;transition:.3s;z-index:90}
+.cart-drawer{
+  position:fixed;top:0;right:0;width:min(420px,92vw);height:100vh;background:#fff;
+  z-index:100;transform:translateX(105%);transition:.45s cubic-bezier(.2,.8,.2,1);
+  padding:25px;display:flex;flex-direction:column
+}
+.cart-open .cart-overlay{opacity:1;visibility:visible}
+.cart-open .cart-drawer{transform:translateX(0)}
+.cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.cart-head h3{font-size:21px}
+.close{background:#F4ECE1;width:38px;height:38px;border-radius:50%}
+.cart-items{flex:1;overflow:auto}
+.empty{text-align:center;color:#8A7467;padding:70px 20px;font-size:13px}
+.cart-row{display:flex;gap:12px;align-items:center;border-bottom:1px solid #F0E7DD;padding:13px 0}
+.cart-row img{width:60px;height:60px;border-radius:15px;object-fit:cover}
+.cart-row b{font-size:12px;display:block}.cart-row span{font-size:11px;color:#8A7467}
+.cart-total{border-top:1px solid #eee;padding-top:20px}
+.total-line{display:flex;justify-content:space-between;font-weight:800;margin-bottom:15px}
+.checkout{width:100%;justify-content:center}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* responsive */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hero-grid,.story-grid{grid-template-columns:1fr}
+  .hero{padding-top:25px}.hero-visual{min-height:430px}
+  .categories{grid-template-columns:1fr 1fr}
+  .products{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .container{width:min(100% - 28px,1180px)}
+  .nav-inner{height:68px}
+  .hero h1{font-size:49px;letter-spacing:-2px}
+  .hero-grid{gap:25px}.hero-visual{min-height:360px}
+  .hero-photo{inset:20px 20px 10px 10px}
+  .sticker{width:78px;height:78px;font-size:9px;right:-2px;top:12px}
+  .floating-note{bottom:20px;font-size:10px}
+  .section{padding:65px 0}.section h2{font-size:31px}
+  .section-head{display:block}.section-head p{margin-top:10px}
+  .categories,.products{grid-template-columns:1fr}
+  .product-image{height:300px}
+  .story-image{height:350px}
+  .cta{padding:45px 25px;border-radius:28px}.cta h2{font-size:32px}
+  .footer-inner{display:block;text-align:center}.social{justify-content:center;margin-top:15px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">كوكيز تُخبز على الطلب · نجهزها لك بحب 🤎</div>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo"><span class="logo-mark">S</span> شيموكيز</a>
+    <nav class="nav-links">
+      <a href="#home">الرئيسية</a>
+      <a href="#menu">الأصناف</a>
+      <a href="#story">قصتنا</a>
+      <a href="#order">اطلب الآن</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="cart-wrap">
+        <button class="icon-btn" id="cartBtn" aria-label="السلة">🛍</button>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <div class="kicker"><span></span> Homemade · Fresh · Gooey</div>
+      <h1>كوكيز <em>تسوى</em><br>لها خاطرك.</h1>
+      <p>قطع كوكيز طازجة، طرية من الداخل ومقرمشة من الأطراف. وصفات منزلية بلمسة شيماء — عشان كل لقمة تكون لها حكاية.</p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn btn-primary">اكتشف الأصناف <span>←</span></a>
+        <a href="#story" class="btn btn-light">قصتنا</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="blob"></div>
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=1100&q=85" alt="كوكيز طازجة">
+      </div>
+      <div class="sticker">BAKED<br>WITH<br>LOVE</div>
+      <div class="floating-note"><b>Freshly baked</b>نخبزها لك وقت الطلب</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <div class="marquee-item">شيموكيز <i></i> COOKIES MADE WITH LOVE</div>
+    <div class="marquee-item">طازجة كل يوم <i></i> FRESH EVERY DAY</div>
+    <div class="marquee-item">كوكيز منزلية <i></i> HOMEMADE GOODNESS</div>
+    <div class="marquee-item">شيموكيز <i></i> COOKIES MADE WITH LOVE</div>
+    <div class="marquee-item">طازجة كل يوم <i></i> FRESH EVERY DAY</div>
+  </div>
+</div>
+
+<section class="section" id="menu">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="eyebrow">Our menu</div><h2>وش نفسك فيه اليوم؟</h2></div>
+      <p>اختار من تشكيلتنا، وكل نكهة لها شخصيتها. وباقي التفاصيل؟ خلها علينا.</p>
+    </div>
+
+    <div class="categories reveal">
+      <a class="cat" href="#products"><h3>Classic</h3><p>النكهات الكلاسيكية</p><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=500&q=80"></a>
+      <a class="cat" href="#products"><h3>Chocolate</h3><p>لعشاق الشوكولاتة</p><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=500&q=80"></a>
+      <a class="cat" href="#products"><h3>Stuffed</h3><p>محشية وتذوب</p><img src="https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=500&q=80"></a>
+      <a class="cat" href="#products"><h3>Boxes</h3><p>بوكسات للمناسبات</p><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=500&q=80"></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="products" style="padding-top:15px">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="eyebrow">Best sellers</div><h2>الأكثر طلبًا</h2></div>
+    </div>
+
+    <div class="products">
+      <article class="product reveal">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=85" alt="Chocolate Chip">
+          <span class="badge">الأكثر طلبًا</span>
+        </div>
+        <div class="product-info">
+          <div class="product-top"><div><h3>Chocolate Chip</h3><p class="product-desc">شوكولاتة بالحليب · ملح بحري</p></div><div class="price">18 ر.س</div></div>
+          <div class="product-bottom"><span class="rating">★★★★★ 4.9</span><button class="add" data-name="Chocolate Chip" data-price="18" data-img="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=300&q=80">+</button></div>
+        </div>
+      </article>
+
+      <article class="product reveal">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=85" alt="Triple Chocolate">
+          <span class="badge">Gooey</span>
+        </div>
+        <div class="product-info">
+          <div class="product-top"><div><h3>Triple Chocolate</h3><p class="product-desc">دارك · ميلك · وايت شوكليت</p></div><div class="price">20 ر.س</div></div>
+          <div class="product-bottom"><span class="rating">★★★★★ 5.0</span><button class="add" data-name="Triple Chocolate" data-price="20" data-img="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=300&q=80">+</button></div>
+        </div>
+      </article>
+
+      <article class="product reveal">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=900&q=85" alt="Pistachio">
+          <span class="badge">New</span>
+        </div>
+        <div class="product-info">
+          <div class="product-top"><div><h3>Pistachio Cream</h3><p class="product-desc">فستق كريمي · شوكولاتة بيضاء</p></div><div class="price">22 ر.س</div></div>
+          <div class="product-bottom"><span class="rating">★★★★★ 4.8</span><button class="add" data-name="Pistachio Cream" data-price="22" data-img="https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=300&q=80">+</button></div>
+        </div>
+      </article>
+
+      <article class="product reveal">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=85" alt="Lotus">
+        </div>
+        <div class="product-info">
+          <div class="product-top"><div><h3>Lotus Crunch</h3><p class="product-desc">لوتس · بسكوف · كراميل</p></div><div class="price">20 ر.س</div></div>
+          <div class="product-bottom"><span class="rating">★★★★★ 4.9</span><button class="add" data-name="Lotus Crunch" data-price="20" data-img="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=300&q=80">+</button></div>
+        </div>
+      </article>
+
+      <article class="product reveal">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=85" alt="Red Velvet">
+        </div>
+        <div class="product-info">
+          <div class="product-top"><div><h3>Red Velvet</h3><p class="product-desc">ريد فلفت · تشوكلت تشنكس</p></div><div class="price">21 ر.س</div></div>
+          <div class="product-bottom"><span class="rating">★★★★★ 4.8</span><button class="add" data-name="Red Velvet" data-price="21" data-img="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=300&q=80">+</button></div>
+        </div>
+      </article>
+
+      <article class="product reveal">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=900&q=85" alt="Mixed Box">
+        </div>
+        <div class="product-info">
+          <div class="product-top"><div><h3>Shaymookies Box</h3><p class="product-desc">تشكيلة 6 قطع · تغليف هدية</p></div><div class="price">110 ر.س</div></div>
+          <div class="product-bottom"><span class="rating">★★★★★ 5.0</span><button class="add" data-name="Shaymookies Box" data-price="110" data-img="https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=300&q=80">+</button></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section story" id="story">
+  <div class="container story-grid">
+    <div class="story-image reveal">
+      <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=1100&q=85" alt="كوكيز شيموكيز">
+    </div>
+    <div class="story-copy reveal">
+      <div class="eyebrow">The story</div>
+      <h2>من مطبخ شيماء<br>إلى بابك 🤎</h2>
+      <p>بدأت كفكرة صغيرة وحب كبير للكوكيز. اليوم، كل قطعة نخبزها بنفس الروح: مكونات مختارة، دفء البيت، واهتمام بالتفاصيل من أول خلطة إلى آخر لقمة.</p>
+      <div class="story-points">
+        <div class="point"><b>طازج يوميًا</b><span>نخبز حسب الطلب</span></div>
+        <div class="point"><b>وصفة خاصة</b><span>خلطة شيماء</span></div>
+        <div class="point"><b>تغليف أنيق</b><span>جاهز للإهداء</span></div>
+        <div class="point"><b>مشروع منزلي</b><span>محلي وبحب</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="order">
+  <div class="container">
+    <div class="cta reveal">
+      <div class="cta-inner">
+        <div class="eyebrow" style="color:#D9A06D">Made for your cravings</div>
+        <h2>جاهز لأول كوكي؟</h2>
+        <p>اختار نكهتك، وحنا نهتم بالباقي.</p>
+        <a class="btn" href="#products">اطلب الآن ←</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>© 2026 SHAYMOOKIES · صنع بحب من شيماء</div>
+    <div class="social"><a href="#">IG</a><a href="#">WA</a><a href="#">TK</a></div>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="overlay"></div>
+<aside class="cart-drawer" id="drawer">
+  <div class="cart-head"><h3>سلتك 🤎</h3><button class="close" id="closeCart">×</button></div>
+  <div class="cart-items" id="cartItems"><div class="empty">السلة فاضية حاليًا.<br>خلنا نصلح الموضوع 🍪</div></div>
+  <div class="cart-total">
+    <div class="total-line"><span>الإجمالي</span><span id="total">0 ر.س</span></div>
+    <button class="btn btn-primary checkout">إتمام الطلب</button>
+  </div>
+</aside>
+
+<script>
+const body=document.body, drawer=document.getElementById('drawer');
+const cartBtn=document.getElementById('cartBtn'), closeCart=document.getElementById('closeCart'), overlay=document.getElementById('overlay');
+const cartItems=document.getElementById('cartItems'), cartCount=document.getElementById('cartCount'), total=document.getElementById('total');
+let cart=[];
+
+function openCart(){body.classList.add('cart-open')}
+function closeCartFn(){body.classList.remove('cart-open')}
+cartBtn.onclick=openCart; closeCart.onclick=closeCartFn; overlay.onclick=closeCartFn;
+
+document.querySelectorAll('.add').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item={name:btn.dataset.name,price:+btn.dataset.price,img:btn.dataset.img};
+    cart.push(item); renderCart(); openCart();
+  });
+});
+function renderCart(){
+  cartCount.textContent=cart.length;
+  if(!cart.length){
+    cartItems.innerHTML='<div class="empty">السلة فاضية حاليًا.<br>خلنا نصلح الموضوع 🍪</div>';
+  }else{
+    cartItems.innerHTML=cart.map((x,i)=>`
+      <div class="cart-row">
+        <img src="${x.img}" alt="">
+        <div style="flex:1"><b>${x.name}</b><span>${x.price} ر.س</span></div>
+        <button onclick="removeItem(${i})" style="background:none;color:#a88">×</button>
+      </div>`).join('');
+  }
+  total.textContent=cart.reduce((s,x)=>s+x.price,0)+' ر.س';
+}
+function removeItem(i){cart.splice(i,1);renderCart()}
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')})
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
